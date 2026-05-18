@@ -1,0 +1,65 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Laravel Framework Files & Dirs
+.env
+.env.backup
+.env.production
+/bootstrap/cache/*
+/storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/views/*.php
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/app/public/*
+/storage/logs/*.log
+
+# Testing & Cache
+/.phpunit.cache
+.phpunit.result.cache
+.phpunit.cache/
+/public/hot
+/public/storage
+
+# Frontend Compiled Assets
+/public/build
+
+# IDEs, Editors & System Files
+.idea/
+.vscode/
+/.idea
+/.vscode
+/.fleet
+Homestead.json
+Homestead.yaml
+auth.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+Thumbs.db
+ehthumbs.db
+
+# Logs & Caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+.eslintcache
+
+# Databases (SQLite & Local Dumps)
+*.sqlite
+*.db
+/database/*.sqlite
+
+# Project Specific Files
+/env
+/GEMINI.md
+/implementation-plan.md
