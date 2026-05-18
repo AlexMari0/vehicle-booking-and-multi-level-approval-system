@@ -21,6 +21,15 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+Route::get('/run-seeder', function () {
+    try {
+        \Artisan::call('db:seed', ['--force' => true]);
+        return 'Seeder ran successfully!<br><pre>' . \Artisan::output() . '</pre>';
+    } catch (\Exception $e) {
+        return 'Error running seeder: ' . $e->getMessage();
+    }
+});
+
 Route::get('/dashboard', function () {
     if (auth()->user()->role === 'admin') {
         return redirect()->route('admin.dashboard');
