@@ -5,13 +5,13 @@ Below is the Activity Diagram demonstrating the full vehicle booking, approval p
 ```mermaid
 graph TD
     %% Roles definition
-    subgraph Admin Role (Booking Request)
+    subgraph "Admin Role (Booking Request)"
         A[Start: Request Vehicle Booking] --> B[Fill Form: Vehicle, Driver, Dates, Purpose, Route]
         B --> C[Assign Approver Chain: L1 Supervisor, L2 Head of Office]
         C --> D[Submit Booking Form]
     end
 
-    subgraph System Engine (Initialization)
+    subgraph "System Engine (Initialization)"
         D --> E[Auto-generate sequential booking_code: BK-YYYYMMDD-XXX]
         E --> F[Create Booking status: PENDING]
         F --> G[Generate BookingApprovals rows for L1 & L2]
@@ -19,7 +19,7 @@ graph TD
         H --> I[Notify L1 Approver and expose booking in active inbox]
     end
 
-    subgraph Level-1 Approver Role (Supervisor review)
+    subgraph "Level-1 Approver Role (Supervisor review)"
         I --> J[Review Request Details & Assigned Resources]
         J --> K{L1 Action Decision?}
         
@@ -27,7 +27,7 @@ graph TD
         K -- Approve --> M[Submit Approval & Notes]
     end
 
-    subgraph System Engine (L1 Transition)
+    subgraph "System Engine (L1 Transition)"
         L --> N[Set Booking status to REJECTED]
         N --> O[Log L1 Rejection to Spatie ActivityLogs]
         O --> P[Notify Admin of rejection]
@@ -39,7 +39,7 @@ graph TD
         T --> U[Notify L2 Approver and expose booking in active inbox]
     end
 
-    subgraph Level-2 Approver Role (Office Head review)
+    subgraph "Level-2 Approver Role (Office Head review)"
         U --> V[Review Request Details & Assigned Resources]
         V --> W{L2 Action Decision?}
         
@@ -47,7 +47,7 @@ graph TD
         W -- Approve --> Y[Submit Approval & Notes]
     end
 
-    subgraph System Engine (L2 Finalization)
+    subgraph "System Engine (L2 Finalization)"
         X --> Z[Set Booking status to REJECTED]
         Z --> AA[Log L2 Rejection to Spatie ActivityLogs]
         AA --> AB[Notify Admin of rejection]
@@ -61,12 +61,12 @@ graph TD
         AH --> AI[Expose booking to Admin as active trip]
     end
 
-    subgraph Admin Role (Active Trip Phase)
+    subgraph "Admin Role (Active Trip Phase)"
         AI --> AJ[Trip takes place under active supervision]
         AJ --> AK[Select Complete Trip & Release Assets]
     end
 
-    subgraph System Engine (Trip Completion & Asset Release)
+    subgraph "System Engine (Trip Completion & Asset Release)"
         AK --> AL[Set Booking status to COMPLETED]
         AL --> AM[Set Vehicle status back to AVAILABLE]
         AM --> AN[Set Driver status back to AVAILABLE]
